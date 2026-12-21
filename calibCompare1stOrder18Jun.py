@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+# This code plots the residuals for 1st order calibration CHECK for different sources for 18th Jun
+
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+# to generate average intercation points from simulation to feed into data analysis
+
 import os
 import re
 import numpy as np

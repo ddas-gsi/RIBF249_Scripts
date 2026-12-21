@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 
+# this code is to fit FWHM = a*sqrt(E) function to detector sigma extracted from different sources
+# we have two sets of source data, 18th Jun and 20th Jun. Check preperly the filenames
+# Updated and better code of this is here responseFunction18Jun_root.py
+
 import pandas as pd
 import numpy as np
 import scipy.optimize as opt
