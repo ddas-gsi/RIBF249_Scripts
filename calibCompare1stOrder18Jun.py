@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import numpy as np
+import scipy.optimize as opt
+# import os
+import pandas as pd
+from scipy.optimize import curve_fit
+import plotly.graph_objects as go
+
+Epeaks_Ba133 = np.array([303.0, 356.0]) # 356.0 keV using this main peak
+Epeaks_Cs137 = np.array([661.657])
+Epeaks_Co60 = np.array([1173.240, 1332.508])
+Epeaks_Y88 = np.array([898.047, 1836.090])
+Epeaks_AmBe = np.array([4438.91]) # 4438.91 keV
+
+#  Before 50Ca C target RUN >> 18-Jun-2025 Compare
+df_Ba133 = pd.read_csv("/home/localadmin_ddas/Lustre/gamma/ddas/RIBF249/rootfiles/ddas/Calib/compareCalib/Ba133_0080_compare_Calibration.csv")
+df_Cs137 = pd.read_csv("/home/localadmin_ddas/Lustre/gamma/ddas/RIBF249/rootfiles/ddas/Calib/compareCalib/Cs137_0079_compare_Calibration.csv")
+df_Co60 = pd.read_csv("/home/localadmin_ddas/Lustre/gamma/ddas/RIBF249/rootfiles/ddas/Calib/compareCalib/C060_0077_compare_Calibration.csv")
+df_Y88 = pd.read_csv("/home/localadmin_ddas/Lustre/gamma/ddas/RIBF249/rootfiles/ddas/Calib/compareCalib/Y88_0078_compare_Calibration.csv")
+
+# Energy Differences (in percentage) for each peak
+Ba133_EnergyDIff_p356 = df_Ba133["Mean2"] - Epeaks_Ba133[1]
+Cs137_EnergyDIff_p661 = df_Cs137["Mean1"] - Epeaks_Cs137[0] 
+Co60_EnergyDIff_p1173 = df_Co60["Mean1"] - Epeaks_Co60[0] 
+Co60_EnergyDIff_p1332 = df_Co60["Mean2"] - Epeaks_Co60[1]
+Y88_EnergyDIff_p898 = df_Y88["Mean1"] - Epeaks_Y88[0] 
+Y88_EnergyDIff_p1836 = df_Y88["Mean2"] - Epeaks_Y88[1] 
+
+fig = go.Figure()
+
+fig.add_trace(go.Scatter(x=df_Ba133["DetectorID"],y=Ba133_EnergyDIff_p356,mode='markers',name='Ba133 (356.0 keV)',marker=dict(color='red'),hovertemplate='DetID: %{x} \t Ba133 356keV <br>' +'Energy Diff: %{y:.3f} keV<extra></extra>'))  # Ba133 - 356.0 keV
+fig.add_trace(go.Scatter(x=df_Cs137["DetectorID"],y=Cs137_EnergyDIff_p661,mode='markers',name='Cs137 (661.657 keV)',marker=dict(color='blue'),hovertemplate='DetID: %{x} \t Cs137 661keV <br>' +'Energy Diff: %{y:.3f} keV<extra></extra>')) # Cs137 - 661 keV
+fig.add_trace(go.Scatter(x=df_Co60["DetectorID"],y=Co60_EnergyDIff_p1173,mode='markers',name='Co60 (1173.240 keV)',marker=dict(color='purple'),hovertemplate='DetID: %{x} \t Co60 1173keV <br>' +'Energy Diff: %{y:.3f} keV<extra></extra>'))  # Co60 - 1173 keV
+fig.add_trace(go.Scatter(x=df_Co60["DetectorID"],y=Co60_EnergyDIff_p1332,mode='markers',name='Co60 (1332.508 keV)',marker=dict(color='brown'),hovertemplate='DetID: % {x} \t Co60 1332keV <br>' +'Energy Diff: %{y:.3f} keV<extra></extra>'))  # Co60 - 1332 keV
+
+# fig.add_trace(go.Scatter(x=df_Y88["DetectorID"],y=Y88_EnergyDIff_p898,mode='markers',name='Y88 (898.047 keV)',marker=dict(color='green'),hovertemplate='DetID: %{x} \t Y88 898keV <br>' +'Energy Diff: %{y:.3f} keV<extra></extra>'))      # Y88 - 898 keV
+# fig.add_trace(go.Scatter(x=df_Y88["DetectorID"],y=Y88_EnergyDIff_p1836,mode='markers',name='Y88 (1836.090 keV)',marker=dict(color='orange'),hovertemplate='DetID: %{x} \t Y88 1836keV <br>' +'Energy Diff: %{y:.3f} keV<extra></extra>'))   # Y88 - 1836 keV
+
+fig.add_hline(y=0,line_dash="dash",line_color="red") # Zero line
+fig.update_layout(title='Energy Difference (keV) for Different Sources, 18-Jun-2025, First Order Calib',xaxis_title='Detector ID',yaxis_title='Energy Difference (keV)',width=1200,height=500,template='plotly_white', 
+                  yaxis=dict(range=[-55, 55], dtick=10),
+                  )
+fig.show()
