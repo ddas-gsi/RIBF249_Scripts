@@ -67,6 +67,7 @@ def main():
 			x=detector_ids,
 			y=parameter_a,
 			mode="lines+markers",
+			# mode="markers",
 			hovertemplate="Detector ID: %{x}<br>FWHM (parameter a): %{y}<extra></extra>",
 		)
 	)
