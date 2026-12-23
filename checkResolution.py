@@ -72,11 +72,11 @@ def main():
 		)
 	)
 	fig.update_layout(
-		title="FWHM vs Detector ID",
+		title="FWHM vs Detector ID 18th Jun Calib",
 		xaxis_title="Detector ID",
 		yaxis_title="FWHM (parameter a)",
 	)
-	fig.write_html("fwhm_vs_detector_id.html")
+	fig.write_html("fwhm_vs_detID_18Jun.html")
 	fig.show()
 
 if __name__ == "__main__":

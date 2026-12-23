@@ -42,6 +42,9 @@ fig.add_trace(go.Scatter(x=df_Co60["DetectorID"],y=Co60_EnergyDIff_p1332,mode='m
 # fig.add_trace(go.Scatter(x=df_Y88["DetectorID"],y=Y88_EnergyDIff_p1836,mode='markers',name='Y88 (1836.090 keV)',marker=dict(color='orange'),hovertemplate='DetID: %{x} \t Y88 1836keV <br>' +'Energy Diff: %{y:.3f} keV<extra></extra>'))   # Y88 - 1836 keV
 
 fig.add_hline(y=0,line_dash="dash",line_color="red") # Zero line
+fig.add_hline(y=+5,line_dash="dot",line_color="red") # y=+5 line; dashdot/longdashdot
+fig.add_hline(y=-5,line_dash="dot",line_color="red") # y=-5 line; dashdot/longdashdot
+
 fig.update_layout(title='Energy Difference (keV) for Different Sources, 18-Jun-2025, Second Order Calib',xaxis_title='Detector ID',yaxis_title='Energy Difference (keV)',width=1200,height=500,template='plotly_white', 
                   yaxis=dict(range=[-55, 55], dtick=10),
                   )

@@ -48,6 +48,9 @@ fig.add_trace(go.Scatter(x=df_Y88["DetectorID"],y=Y88_EnergyDIff_p1836,mode='mar
 fig.add_trace(go.Scatter(x=df_AmBe["DetectorID"],y=AmBe_EnergyDIff_p4438,mode='markers',name='AmBe (4438.91 keV)',marker=dict(color='black'),hovertemplate='DetID: %{x} \t AmBe 4438keV <br>' +'Energy Diff: %{y:.3f} keV<extra></extra>'))   # AmBe - 4438 keV
 
 fig.add_hline(y=0,line_dash="dash",line_color="red") # Zero line
+fig.add_hline(y=+5,line_dash="dot",line_color="red") # y=+5 line; dashdot/longdashdot
+fig.add_hline(y=-5,line_dash="dot",line_color="red") # y=-5 line; dashdot/longdashdot
+
 fig.update_layout(title='Energy Difference (keV) for Different Sources, 20-Jun-2025, Second Order Calib',xaxis_title='Detector ID',yaxis_title='Energy Difference (keV)',width=1200,height=500,template='plotly_white', 
                   yaxis=dict(range=[-150, 150], dtick=10),
                   )
